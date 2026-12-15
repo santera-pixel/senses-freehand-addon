@@ -13,9 +13,19 @@
     if (text !== undefined) node.textContent = text;
     return node;
   };
+  // The old harness kept URL keys with JSON.stringify, so a stored value can still read as "http://…".
+  const savedBase = () => {
+    let raw = null;
+    try { raw = localStorage.getItem("freehand.sensesURL"); } catch (e) { return API + "/"; }
+    let value = raw ? String(raw).trim() : "";
+    if (value.startsWith('"')) {
+      try { const parsed = JSON.parse(value); if (typeof parsed === "string") value = parsed.trim(); } catch (e) { /* keep raw */ }
+    }
+    return value || (API + "/");
+  };
   const base = () => {
     try {
-      const u = new URL(localStorage.getItem("freehand.sensesURL") || (API + "/"));
+      const u = new URL(savedBase());
       if (u.protocol !== "http:" && u.protocol !== "https:") throw new Error("bad");
       return u;
     } catch (e) { return new URL(API + "/"); }
