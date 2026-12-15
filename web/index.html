@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senses: video and audio analysis on the Gemini free tier</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4ed8'/%3E%3Cpath d='M6 16c3-5 6.5-7.5 10-7.5s7 2.5 10 7.5c-3 5-6.5 7.5-10 7.5S9 21 6 16Z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16c3.2-5.4 7-8 12.9-8 5.9 0 9.7 2.6 12.9 8-3.2 5.4-7 8-12.9 8-5.9 0-9.7-2.6-12.9-8Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15.9" cy="16" r="3.4" fill="currentColor"/><path d="M25.5 10.5c1.5 1.7 2.6 3.5 3.3 5.5M25.5 21.5c1.5-1.7 2.6-3.5 3.3-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity=".55"/></svg>
+      <div>
+        <h1>Senses</h1>
+        <p class="tagline">Video and audio analysis on the Gemini free tier</p>
+      </div>
+    </div>
+    <div class="head-tools">
+      <span class="conn" id="conn-state"><i class="sq" aria-hidden="true"></i><span id="key-text">No API key</span></span>
+      <span class="reset">Daily limits reset in <b id="reset-in">…</b></span>
+      <span class="demo-tag" id="demo-chip" hidden>Demo data</span>
+      <button class="text-btn" id="theme-btn" type="button" title="Switch colour theme">Theme: auto</button>
+      <button class="text-btn" id="settings-btn" type="button">Settings</button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <section class="connect" id="connect-card" hidden aria-labelledby="connect-title">
+    <h2 id="connect-title">Connect a Gemini API key</h2>
+    <p>The key is saved in <code>senses/state/config.json</code> on this machine and sent only to the Gemini API. The free tier of Google AI Studio covers everything on this page.</p>
+    <form id="connect-form" class="connect-form" autocomplete="off">
+      <label for="key-input">API key</label>
+      <div class="row">
+        <input id="key-input" type="password" placeholder="Paste your key" spellcheck="false" autocomplete="off">
+        <button class="primary" type="submit">Save key</button>
+      </div>
+      <p class="hint" id="connect-hint">Create one at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
+    </form>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <div class="sec-head">
+      <h2 id="limits-title">Limits today</h2>
+      <p>Free tier. Each model has its own pool; all API keys in one project share it. The daily quota resets at midnight Pacific time.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="limits">
+        <thead>
+          <tr><th scope="col">Model</th><th scope="col">Pool</th><th scope="col">Requests left today</th><th scope="col">Tokens this minute</th><th scope="col">Next slot</th></tr>
+        </thead>
+        <tbody id="limits-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="usage-title">
+    <div class="sec-head">
+      <h2 id="usage-title">Tokens per minute, last hour</h2>
+      <p id="usage-note">What Senses has spent so far today.</p>
+    </div>
+    <figure class="chart-fig">
+      <div class="chart" id="flow-chart"></div>
+      <figcaption id="flow-caption">No requests yet.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="analyse-title">
+    <div class="sec-head">
+      <h2 id="analyse-title">Analyse a file</h2>
+      <p>Pick a video or audio file, choose what to ask for, and check the plan before sending. One request fits about 40 minutes of video at low resolution.</p>
+    </div>
+    <form class="analyse" id="composer" autocomplete="off">
+      <div class="analyse-media">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a video or audio file from this computer">
+          <div class="drop-empty" id="drop-empty">
+            <strong>Drop a video or audio file here</strong>
+            <span>or click to choose one</span>
+          </div>
+          <div class="drop-chosen" id="drop-chosen" hidden></div>
+        </div>
+        <label class="field" for="path-input">Or paste a file path</label>
+        <input class="input mono" id="path-input" type="text" placeholder="C:\path\to\video.mp4" spellcheck="false">
+      </div>
+
+      <div class="analyse-controls">
+        <div class="field">
+          <span class="label" id="intent-label">What do you want from it?</span>
+          <div class="intent-row" id="intent-row" role="group" aria-labelledby="intent-label"></div>
+        </div>
+        <div class="field">
+          <label for="question">Focus or question (optional)</label>
+          <textarea id="question" rows="2" placeholder="For example: what is written on the slide at 04:25?"></textarea>
+        </div>
+        <div class="opts">
+          <div class="field"><label for="opt-model">Model</label><select id="opt-model"></select></div>
+          <div class="field" id="opt-tier-wrap"><label for="opt-tier">Quality</label>
+            <select id="opt-tier"><option value="scan">Fast (Lite)</option><option value="deep">Deep (slow)</option></select>
+          </div>
+          <div class="field" id="opt-mode-wrap"><label for="opt-mode">Video mode</label>
+            <select id="opt-mode"><option value="auto">Auto</option><option value="static">Static (1 fps)</option><option value="agentic">Agentic (on demand)</option></select>
+          </div>
+          <div class="field" id="opt-res-wrap"><label for="opt-resolution">Resolution</label>
+            <select id="opt-resolution"><option value="low">Low (66/frame)</option><option value="high">High (258/frame)</option></select>
+          </div>
+        </div>
+        <p class="plan" id="plan-box">Choose a file to see the plan.</p>
+        <button class="primary run" id="run-btn" type="submit" disabled>Choose a file first</button>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="jobs-title">
+    <div class="sec-head">
+      <h2 id="jobs-title">Jobs</h2>
+      <p id="jobs-sub"></p>
+    </div>
+    <div class="jobs" id="jobs"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Senses is a local FreeHand tool. Files, results and the API key stay in <code>senses/state</code> on this machine.</p>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Job detail"></aside>
+<dialog id="settings-dialog" aria-label="Senses settings"></dialog>
+<div id="toasts" aria-live="polite"></div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

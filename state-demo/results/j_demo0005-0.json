@@ -1,0 +1,21 @@
+{
+ "id": "v1_demo_0005",
+ "status": "completed",
+ "model": "gemini-3.8-flash",
+ "usage": {
+  "total_input_tokens": 232310,
+  "total_output_tokens": 1820,
+  "total_tokens": 234130
+ },
+ "steps": [
+  {
+   "type": "model_output",
+   "content": [
+    {
+     "type": "text",
+     "text": "## Synopsis\nExcerpt 1 of 3 (00:00–13:20). A product keynote on a stage: the presenter walks through a new device, an e-ink desk companion, from the problem slide to the first live demo.\n\n## Timeline\n- `[00:00]` Title slide \"Introducing Halo, a calmer computer\". The presenter walks on; applause.\n- `[02:15]` Problem slide: four screenshots of notification clutter. He quotes a stat: \"the average knowledge worker checks a chat app every six minutes\".\n- `[05:40]` The device is revealed on a plinth: a 10-inch matte e-ink slab with a single dial. The audience murmurs.\n- `[09:05]` First live demo: the dial scrolls a reading list; the screen refreshes slowly and deliberately.\n- `[12:10]` Pricing slide: $349, ships in March. Cut to a close-up of the device's side profile.\n\n## Key moments\n- `[05:40]` The reveal.\n- `[09:05]` Dial demo, the core interaction.\n\n## Details\n- People: one male presenter in a dark shirt; a stage hand briefly at `[05:50]`.\n- On-screen text: \"Halo\", \"a calmer computer\", \"$349 · ships in March\".\n- Audio: applause at `[00:00]` and `[05:40]`; a light electronic bed under the demo.\n\n## Uncertain\n- The small logo on the dial is not legible."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "id": "v1_demo_0002",
+ "status": "completed",
+ "model": "gemini-3.5-flash-lite",
+ "usage": {
+  "total_input_tokens": 7406,
+  "total_output_tokens": 615,
+  "total_tokens": 8021
+ },
+ "steps": [
+  {
+   "type": "model_output",
+   "content": [
+    {
+     "type": "text",
+     "text": "## In one line\nA laid-back instrumental neo-soul groove in a minor key, warm electric piano chords, a round bass line, and a swung drum pattern with a late-night, unhurried feel.\n\n## What is heard\n- Instruments: electric piano / Rhodes chords from `[00:00]`; bass enters at `[00:04]`; kick and rimshot around `[00:08]`; a wah-wah guitar line from `[01:12]`; a muted trumpet answer phrase at `[02:05]`–`[02:38]`.\n- Genre / style: neo-soul / lo-fi jazz-funk. Tempo feels about 78–84 BPM with a relaxed swing. Mood: mellow, slightly wistful, calm.\n- Structure: intro `[00:00]`–`[00:14]`; A section `[00:14]`–`[01:10]`; B section with guitar `[01:10]`–`[02:04]`; trumpet break `[02:04]`–`[02:40]`; return to the A section and a fade `[02:40]`–`[03:42]`.\n- Voices: none, instrumental.\n- Texture and tone: dark and round; the Rhodes is warm and slightly chorused, the drums sit back with a soft, dusty edge.\n- Other sounds: a faint vinyl crackle under the whole piece; a short tape-stop artefact at `[03:39]`.\n\n## Timeline\n- `[00:00]` Rhodes chord swell.\n- `[00:08]` Drums enter, bass locks in.\n- `[01:12]` Guitar line enters on the left.\n- `[02:05]` Trumpet phrase, sparse and breathy.\n- `[02:40]` Return to the main chords.\n- `[03:39]` Tape-stop ending.\n\n## Uncertain\n- Whether the guitar is a real wah pedal or a filtered synth, could be either.\n- Under the mono 16 kbps audio it is not possible to judge stereo width or the precise reverb tail."
+    }
+   ]
+  }
+ ]
+}

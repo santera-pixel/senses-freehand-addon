@@ -1,0 +1,686 @@
+{
+ "j_demo0001": {
+  "id": "j_demo0001",
+  "created": 1797360171.466682,
+  "updated": 1797360289.466682,
+  "intent": "watch",
+  "question": "",
+  "media": {
+   "path": "C:/Media/lecture-04_attention.mp4",
+   "name": "lecture-04_attention.mp4",
+   "ext": ".mp4",
+   "kind": "video",
+   "mime": "video/mp4",
+   "size": 412000000,
+   "duration": 2400.0,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "has_audio": true,
+   "hash": "7c1a9be4f0d24e11a0b3c5d6e7f80912"
+  },
+  "options": {
+   "model": "auto",
+   "tier": "deep",
+   "mode": "static",
+   "resolution": "low"
+  },
+  "plan": {
+   "feasible": true,
+   "model": "gemini-4-hydrogen",
+   "model_name": "Gemini 4 Hydrogen",
+   "short": "Hydrogen",
+   "hue": "#c9f158",
+   "mode": "static",
+   "resolution": "low",
+   "send_kind": "video",
+   "rate": 100.0,
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0.0,
+     "end": 2400.0,
+     "duration": 2400.0,
+     "tokens_est": 235660
+    }
+   ],
+   "chunk_count": 1,
+   "total_est": 235660,
+   "prompt_tokens": 320,
+   "max_out": 8192,
+   "starts_in_s": 0.0,
+   "eta_s": 104.0,
+   "reason": "now",
+   "pool": [
+    {
+     "model": "gemini-4-hydrogen",
+     "short": "Hydrogen",
+     "starts_in_s": 0.0
+    }
+   ]
+  },
+  "units": [
+   {
+    "index": 0,
+    "start": 0.0,
+    "end": 2400.0,
+    "duration": 2400.0,
+    "tokens_est": 235660,
+    "status": "done",
+    "model": "gemini-4-hydrogen",
+    "attempts": 0,
+    "error": "",
+    "execution": "background",
+    "poll_count": 3,
+    "started": 1797360193.466682,
+    "finished": 1797360289.466682,
+    "interaction_id": "v1_demo_0001",
+    "tokens_in": 235940,
+    "tokens_out": 2310,
+    "thought": 0,
+    "tool": 0,
+    "request": {
+     "model": "gemini-4-hydrogen",
+     "system_instruction": "You are the eyes and ears for an AI agent that cannot see or hear. Report faithfully and densely in Markdown, grounded only in what is actually in the media. Never invent details; put anything unclear, cut off or guessed under Uncertain.",
+     "input": [
+      {
+       "type": "video",
+       "uri": "https://generativelanguage.googleapis.com/v1beta/files/demowatch",
+       "mime_type": "video/mp4"
+      },
+      {
+       "type": "text",
+       "text": "Watch this video and produce a dense, faithful report in Markdown with these sections:\n\n## Synopsis\nOne paragraph: what this video is, its setting, who or what is on screen, and the overall arc.\n\n## Timeline\nTimestamped entries in the form `[MM:SS]`, in order, covering the whole clip, roughly one entry every 15-60 seconds, more often when things change quickly. For each: what is SEEN (people, actions, setting, on-screen text) and what is HEARD (speech gist, music, sounds). Quote exact on-screen text and important spoken lines.\n\n## Key moments\n- `[MM:SS]`, what happens and why it matters.\n\n## Details\n- People / speakers (and what identifies them)\n- On-screen text, titles, logos\n- Audio: speech, music, notable sounds\n\n## Uncertain\nAnything ambiguous, blurry, cut off or guessed."
+      }
+     ],
+     "generation_config": {
+      "max_output_tokens": 8192
+     }
+    },
+    "usage": {
+     "tokens_in": 235940,
+     "tokens_out": 2310,
+     "thought": 0,
+     "tool": 0,
+     "total": 238250
+    },
+    "duration_s": 96.0
+   }
+  ],
+  "status": "done",
+  "detail": "done",
+  "wait_until": null,
+  "error": "",
+  "usage": {
+   "tokens_in": 235940,
+   "tokens_out": 2310,
+   "thought": 0,
+   "tool": 0,
+   "total": 238250
+  },
+  "model": "gemini-4-hydrogen",
+  "priority": 5,
+  "finished": 1797360289.466682
+ },
+ "j_demo0002": {
+  "id": "j_demo0002",
+  "created": 1797361191.466682,
+  "updated": 1797361222.466682,
+  "intent": "listen",
+  "question": "focus on the instruments",
+  "media": {
+   "path": "C:/Media/midnight_drive_take3.wav",
+   "name": "midnight_drive_take3.wav",
+   "ext": ".wav",
+   "kind": "audio",
+   "mime": "audio/mp3",
+   "size": 38400000,
+   "duration": 222.0,
+   "width": 0,
+   "height": 0,
+   "fps": 30.0,
+   "has_audio": true,
+   "hash": "2f9d4c7a1b8e6305a0b3c5d6e7f80912"
+  },
+  "options": {
+   "model": "auto",
+   "tier": "scan",
+   "mode": "auto",
+   "resolution": "low"
+  },
+  "plan": {
+   "feasible": true,
+   "model": "gemini-3.5-flash-lite",
+   "model_name": "Gemini 3.5 Flash-Lite",
+   "short": "3.5 Lite",
+   "hue": "#b58cff",
+   "mode": "static",
+   "resolution": "low",
+   "send_kind": "audio",
+   "rate": 100.0,
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0.0,
+     "end": 222.0,
+     "duration": 222.0,
+     "tokens_est": 7524
+    }
+   ],
+   "chunk_count": 1,
+   "total_est": 7524,
+   "prompt_tokens": 320,
+   "max_out": 8192,
+   "starts_in_s": 0.0,
+   "eta_s": 40.0,
+   "reason": "now",
+   "pool": [
+    {
+     "model": "gemini-3.5-flash-lite",
+     "short": "3.5 Lite",
+     "starts_in_s": 0.0
+    }
+   ]
+  },
+  "units": [
+   {
+    "index": 0,
+    "start": 0.0,
+    "end": 222.0,
+    "duration": 222.0,
+    "tokens_est": 7524,
+    "status": "done",
+    "model": "gemini-3.5-flash-lite",
+    "attempts": 0,
+    "error": "",
+    "execution": "foreground",
+    "poll_count": 0,
+    "started": 1797361203.466682,
+    "finished": 1797361222.466682,
+    "interaction_id": "v1_demo_0002",
+    "tokens_in": 7406,
+    "tokens_out": 615,
+    "thought": 0,
+    "tool": 0,
+    "request": {
+     "model": "gemini-3.5-flash-lite",
+     "system_instruction": "You are the eyes and ears for an AI agent that cannot see or hear. Report faithfully and densely in Markdown, grounded only in what is actually in the media. Never invent details; put anything unclear, cut off or guessed under Uncertain.",
+     "input": [
+      {
+       "type": "audio",
+       "uri": "https://generativelanguage.googleapis.com/v1beta/files/demolisten",
+       "mime_type": "audio/mp3"
+      },
+      {
+       "type": "text",
+       "text": "Listen to this audio and produce a dense, faithful report in Markdown with these sections:\n\n## In one line\nWhat this recording is (speech, music, soundscape, mix) and its dominant character.\n\n## What is heard\n- Instruments / voices / sound sources, with where they enter and leave `[MM:SS]`\n- Genre or style, tempo feel, mood / emotion\n- Structure: sections with timestamps `[MM:SS]`\n- Voices: language, character, what is said (quote key lines)\n- Texture and tone: bright or dark, dense or sparse, polished or raw\n- Other sounds: ambience, noise, artefacts\n\n## Timeline\n`[MM:SS]`, notable events in order\n\n## Uncertain\nAnything unclear or guessed; say if a detail is not audible.\n\nFocus especially on: focus on the instruments"
+      }
+     ],
+     "generation_config": {
+      "max_output_tokens": 4096
+     }
+    },
+    "usage": {
+     "tokens_in": 7406,
+     "tokens_out": 615,
+     "thought": 0,
+     "tool": 0,
+     "total": 8021
+    },
+    "duration_s": 19.0
+   }
+  ],
+  "status": "done",
+  "detail": "done",
+  "wait_until": null,
+  "error": "",
+  "usage": {
+   "tokens_in": 7406,
+   "tokens_out": 615,
+   "thought": 0,
+   "tool": 0,
+   "total": 8021
+  },
+  "model": "gemini-3.5-flash-lite",
+  "priority": 5,
+  "finished": 1797361222.466682
+ },
+ "j_demo0003": {
+  "id": "j_demo0003",
+  "created": 1797360671.466682,
+  "updated": 1797360715.466682,
+  "intent": "transcribe",
+  "question": "",
+  "media": {
+   "path": "C:/Media/interview_raw.m4a",
+   "name": "interview_raw.m4a",
+   "ext": ".m4a",
+   "kind": "audio",
+   "mime": "audio/mp3",
+   "size": 21200000,
+   "duration": 1690.0,
+   "width": 0,
+   "height": 0,
+   "fps": 30.0,
+   "has_audio": true,
+   "hash": "9b3e7d2c5f1a8c4da0b3c5d6e7f80912"
+  },
+  "options": {
+   "model": "auto",
+   "tier": "deep",
+   "mode": "auto",
+   "resolution": "low"
+  },
+  "plan": {
+   "feasible": true,
+   "model": "gemini-transcribe-1",
+   "model_name": "Gemini Transcribe 1",
+   "short": "Transcribe",
+   "hue": "#ff8f6b",
+   "mode": "static",
+   "resolution": "low",
+   "send_kind": "audio",
+   "rate": 100.0,
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0.0,
+     "end": 1690.0,
+     "duration": 1690.0,
+     "tokens_est": 42310
+    }
+   ],
+   "chunk_count": 1,
+   "total_est": 42310,
+   "prompt_tokens": 320,
+   "max_out": 8192,
+   "starts_in_s": 0.0,
+   "eta_s": 42.0,
+   "reason": "now",
+   "pool": [
+    {
+     "model": "gemini-transcribe-1",
+     "short": "Transcribe",
+     "starts_in_s": 0.0
+    }
+   ]
+  },
+  "units": [
+   {
+    "index": 0,
+    "start": 0.0,
+    "end": 1690.0,
+    "duration": 1690.0,
+    "tokens_est": 42310,
+    "status": "done",
+    "model": "gemini-transcribe-1",
+    "attempts": 0,
+    "error": "",
+    "execution": "foreground",
+    "poll_count": 0,
+    "started": 1797360681.466682,
+    "finished": 1797360715.466682,
+    "interaction_id": "v1_demo_0003",
+    "tokens_in": 42250,
+    "tokens_out": 1900,
+    "thought": 0,
+    "tool": 0,
+    "request": {
+     "model": "gemini-transcribe-1",
+     "system_instruction": "",
+     "input": [
+      {
+       "type": "audio",
+       "uri": "https://generativelanguage.googleapis.com/v1beta/files/demotranscribe",
+       "mime_type": "audio/mp3"
+      }
+     ],
+     "generation_config": {
+      "max_output_tokens": 8192
+     }
+    },
+    "usage": {
+     "tokens_in": 42250,
+     "tokens_out": 1900,
+     "thought": 0,
+     "tool": 0,
+     "total": 44150
+    },
+    "duration_s": 34.0
+   }
+  ],
+  "status": "done",
+  "detail": "done",
+  "wait_until": null,
+  "error": "",
+  "usage": {
+   "tokens_in": 42250,
+   "tokens_out": 1900,
+   "thought": 0,
+   "tool": 0,
+   "total": 44150
+  },
+  "model": "gemini-transcribe-1",
+  "priority": 5,
+  "finished": 1797360715.466682
+ },
+ "j_demo0004": {
+  "id": "j_demo0004",
+  "created": 1797361627.466682,
+  "updated": 1797361665.466682,
+  "intent": "watch",
+  "question": "",
+  "media": {
+   "path": "C:/Media/product-demo_final.mov",
+   "name": "product-demo_final.mov",
+   "ext": ".mov",
+   "kind": "video",
+   "mime": "video/mp4",
+   "size": 189000000,
+   "duration": 380.0,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "has_audio": true,
+   "hash": "c5e2a81f4d7b9036a0b3c5d6e7f80912"
+  },
+  "options": {
+   "model": "auto",
+   "tier": "deep",
+   "mode": "static",
+   "resolution": "low"
+  },
+  "plan": {
+   "feasible": true,
+   "model": "gemini-4-hydrogen",
+   "model_name": "Gemini 4 Hydrogen",
+   "short": "Hydrogen",
+   "hue": "#c9f158",
+   "mode": "static",
+   "resolution": "low",
+   "send_kind": "video",
+   "rate": 100.0,
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0.0,
+     "end": 380.0,
+     "duration": 380.0,
+     "tokens_est": 37700
+    }
+   ],
+   "chunk_count": 1,
+   "total_est": 37700,
+   "prompt_tokens": 320,
+   "max_out": 8192,
+   "starts_in_s": 38.0,
+   "eta_s": 81.0,
+   "reason": "tpm",
+   "pool": [
+    {
+     "model": "gemini-4-hydrogen",
+     "short": "Hydrogen",
+     "starts_in_s": 38.0
+    }
+   ]
+  },
+  "units": [
+   {
+    "index": 0,
+    "start": 0.0,
+    "end": 380.0,
+    "duration": 380.0,
+    "tokens_est": 37700,
+    "status": "pending",
+    "model": null,
+    "attempts": 0,
+    "error": "",
+    "execution": "foreground",
+    "poll_count": 0,
+    "started": null,
+    "finished": null,
+    "interaction_id": null,
+    "tokens_in": null,
+    "tokens_out": null,
+    "thought": 0,
+    "tool": 0
+   }
+  ],
+  "status": "waiting",
+  "detail": "waiting for Hydrogen · 38s",
+  "wait_until": 1797361709.466682,
+  "error": "",
+  "usage": {
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "thought": 0,
+   "tool": 0,
+   "total": 0
+  },
+  "model": "gemini-4-hydrogen",
+  "priority": 5
+ },
+ "j_demo0005": {
+  "id": "j_demo0005",
+  "created": 1797361031.466682,
+  "updated": 1797361667.466682,
+  "intent": "watch",
+  "question": "",
+  "media": {
+   "path": "C:/Media/keynote_highres.mp4",
+   "name": "keynote_highres.mp4",
+   "ext": ".mp4",
+   "kind": "video",
+   "mime": "video/mp4",
+   "size": 1940000000,
+   "duration": 2400.0,
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "has_audio": true,
+   "hash": "e4a7c3b9d2f10658a0b3c5d6e7f80912"
+  },
+  "options": {
+   "model": "auto",
+   "tier": "deep",
+   "mode": "static",
+   "resolution": "high"
+  },
+  "plan": {
+   "feasible": true,
+   "model": "gemini-3.8-flash",
+   "model_name": "Gemini 3.8 Flash",
+   "short": "3.8 Flash",
+   "hue": "#56cdf5",
+   "mode": "static",
+   "resolution": "high",
+   "send_kind": "video",
+   "rate": 100.0,
+   "chunks": [
+    {
+     "index": 0,
+     "start": 0.0,
+     "end": 800.0,
+     "duration": 800.0,
+     "tokens_est": 232460
+    },
+    {
+     "index": 1,
+     "start": 800.0,
+     "end": 1600.0,
+     "duration": 800.0,
+     "tokens_est": 232460
+    },
+    {
+     "index": 2,
+     "start": 1600.0,
+     "end": 2400.0,
+     "duration": 800.0,
+     "tokens_est": 232460
+    }
+   ],
+   "chunk_count": 3,
+   "total_est": 697380,
+   "prompt_tokens": 320,
+   "max_out": 8192,
+   "starts_in_s": 0.0,
+   "eta_s": 221.0,
+   "reason": "now",
+   "pool": [
+    {
+     "model": "gemini-3.8-flash",
+     "short": "3.8 Flash",
+     "starts_in_s": 0.0
+    }
+   ]
+  },
+  "units": [
+   {
+    "index": 0,
+    "start": 0.0,
+    "end": 800.0,
+    "duration": 800.0,
+    "tokens_est": 232460,
+    "status": "done",
+    "model": "gemini-3.8-flash",
+    "attempts": 0,
+    "error": "",
+    "execution": "background",
+    "poll_count": 3,
+    "started": 1797361041.466682,
+    "finished": 1797361101.466682,
+    "interaction_id": "v1_demo_0005",
+    "tokens_in": 232310,
+    "tokens_out": 1820,
+    "thought": 0,
+    "tool": 0,
+    "request": {
+     "model": "gemini-3.8-flash",
+     "system_instruction": "You are the eyes and ears for an AI agent that cannot see or hear. Report faithfully and densely in Markdown, grounded only in what is actually in the media. Never invent details; put anything unclear, cut off or guessed under Uncertain.",
+     "input": [
+      {
+       "type": "video",
+       "uri": "https://generativelanguage.googleapis.com/v1beta/files/demowatch",
+       "mime_type": "video/mp4",
+       "resolution": "high"
+      },
+      {
+       "type": "text",
+       "text": "Watch this video and produce a dense, faithful report in Markdown with these sections:\n\n## Synopsis\nOne paragraph: what this video is, its setting, who or what is on screen, and the overall arc.\n\n## Timeline\nTimestamped entries in the form `[MM:SS]`, in order, covering the whole clip, roughly one entry every 15-60 seconds, more often when things change quickly. For each: what is SEEN (people, actions, setting, on-screen text) and what is HEARD (speech gist, music, sounds). Quote exact on-screen text and important spoken lines.\n\n## Key moments\n- `[MM:SS]`, what happens and why it matters.\n\n## Details\n- People / speakers (and what identifies them)\n- On-screen text, titles, logos\n- Audio: speech, music, notable sounds\n\n## Uncertain\nAnything ambiguous, blurry, cut off or guessed.\n\n---\nThis is excerpt 1 of 3 of the source, covering 00:00–13:20. Give every timestamp in terms of the ORIGINAL source: add 00:00 to your clip-relative times (the clip's 00:30 is [00:30])."
+      }
+     ],
+     "generation_config": {
+      "max_output_tokens": 8192
+     }
+    },
+    "duration_s": 60.0,
+    "usage": {
+     "tokens_in": 232310,
+     "tokens_out": 1820,
+     "thought": 0,
+     "tool": 0,
+     "total": 234130
+    }
+   },
+   {
+    "index": 1,
+    "start": 800.0,
+    "end": 1600.0,
+    "duration": 800.0,
+    "tokens_est": 232460,
+    "status": "done",
+    "model": "gemini-3.8-flash",
+    "attempts": 0,
+    "error": "",
+    "execution": "background",
+    "poll_count": 2,
+    "started": 1797361619.466682,
+    "finished": 1797361659.466682,
+    "interaction_id": "v1_demo_0006",
+    "tokens_in": 232390,
+    "tokens_out": 1650,
+    "thought": 0,
+    "tool": 0,
+    "request": {
+     "model": "gemini-3.8-flash",
+     "system_instruction": "You are the eyes and ears for an AI agent that cannot see or hear. Report faithfully and densely in Markdown, grounded only in what is actually in the media. Never invent details; put anything unclear, cut off or guessed under Uncertain.",
+     "input": [
+      {
+       "type": "video",
+       "uri": "https://generativelanguage.googleapis.com/v1beta/files/demowatch",
+       "mime_type": "video/mp4",
+       "resolution": "high"
+      },
+      {
+       "type": "text",
+       "text": "Watch this video and produce a dense, faithful report in Markdown with these sections:\n\n## Synopsis\nOne paragraph: what this video is, its setting, who or what is on screen, and the overall arc.\n\n## Timeline\nTimestamped entries in the form `[MM:SS]`, in order, covering the whole clip, roughly one entry every 15-60 seconds, more often when things change quickly. For each: what is SEEN (people, actions, setting, on-screen text) and what is HEARD (speech gist, music, sounds). Quote exact on-screen text and important spoken lines.\n\n## Key moments\n- `[MM:SS]`, what happens and why it matters.\n\n## Details\n- People / speakers (and what identifies them)\n- On-screen text, titles, logos\n- Audio: speech, music, notable sounds\n\n## Uncertain\nAnything ambiguous, blurry, cut off or guessed.\n\n---\nThis is excerpt 2 of 3 of the source, covering 13:20–26:40. Give every timestamp in terms of the ORIGINAL source: add 13:20 to your clip-relative times (the clip's 00:30 is [13:50])."
+      }
+     ],
+     "generation_config": {
+      "max_output_tokens": 8192
+     }
+    },
+    "duration_s": 40.0,
+    "usage": {
+     "tokens_in": 232390,
+     "tokens_out": 1650,
+     "thought": 0,
+     "tool": 0,
+     "total": 234040
+    }
+   },
+   {
+    "index": 2,
+    "start": 1600.0,
+    "end": 2400.0,
+    "duration": 800.0,
+    "tokens_est": 232460,
+    "status": "running",
+    "model": "gemini-3.6-flash",
+    "attempts": 0,
+    "error": "",
+    "execution": "background",
+    "poll_count": 1,
+    "started": 1797361653.466682,
+    "finished": null,
+    "interaction_id": "v1_demo_0007",
+    "tokens_in": null,
+    "tokens_out": null,
+    "thought": 0,
+    "tool": 0,
+    "request": {
+     "model": "gemini-3.8-flash",
+     "system_instruction": "You are the eyes and ears for an AI agent that cannot see or hear. Report faithfully and densely in Markdown, grounded only in what is actually in the media. Never invent details; put anything unclear, cut off or guessed under Uncertain.",
+     "input": [
+      {
+       "type": "video",
+       "uri": "https://generativelanguage.googleapis.com/v1beta/files/demowatch",
+       "mime_type": "video/mp4",
+       "resolution": "high"
+      },
+      {
+       "type": "text",
+       "text": "Watch this video and produce a dense, faithful report in Markdown with these sections:\n\n## Synopsis\nOne paragraph: what this video is, its setting, who or what is on screen, and the overall arc.\n\n## Timeline\nTimestamped entries in the form `[MM:SS]`, in order, covering the whole clip, roughly one entry every 15-60 seconds, more often when things change quickly. For each: what is SEEN (people, actions, setting, on-screen text) and what is HEARD (speech gist, music, sounds). Quote exact on-screen text and important spoken lines.\n\n## Key moments\n- `[MM:SS]`, what happens and why it matters.\n\n## Details\n- People / speakers (and what identifies them)\n- On-screen text, titles, logos\n- Audio: speech, music, notable sounds\n\n## Uncertain\nAnything ambiguous, blurry, cut off or guessed.\n\n---\nThis is excerpt 3 of 3 of the source, covering 26:40–40:00. Give every timestamp in terms of the ORIGINAL source: add 26:40 to your clip-relative times (the clip's 00:30 is [27:10])."
+      }
+     ],
+     "generation_config": {
+      "max_output_tokens": 8192
+     }
+    }
+   }
+  ],
+  "status": "running",
+  "detail": "3.6 Flash · watching…",
+  "wait_until": null,
+  "error": "",
+  "usage": {
+   "tokens_in": 464700,
+   "tokens_out": 3470,
+   "thought": 0,
+   "tool": 0,
+   "total": 468170
+  },
+  "model": "gemini-3.8-flash",
+  "priority": 5
+ }
+}

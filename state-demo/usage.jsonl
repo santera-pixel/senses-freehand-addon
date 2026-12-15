@@ -1,0 +1,33 @@
+{"e": "send", "rid": "d1a1", "ts": 1797360193.466682, "model": "gemini-4-hydrogen", "kind": "request", "est": 235660, "job": "j_demo0001", "chunk": 0}
+{"e": "end", "rid": "d1a1", "ts": 1797360289.466682, "ok": true, "tokens_in": 235940, "tokens_out": 2310, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d1p0", "ts": 1797360211.466682, "model": "gemini-4-hydrogen", "kind": "poll", "est": 0, "job": "j_demo0001", "chunk": 0}
+{"e": "end", "rid": "d1p0", "ts": 1797360212.266682, "ok": true, "tokens_in": 0, "tokens_out": 0, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d1p1", "ts": 1797360241.466682, "model": "gemini-4-hydrogen", "kind": "poll", "est": 0, "job": "j_demo0001", "chunk": 0}
+{"e": "end", "rid": "d1p1", "ts": 1797360242.266682, "ok": true, "tokens_in": 0, "tokens_out": 0, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d1p2", "ts": 1797360271.466682, "model": "gemini-4-hydrogen", "kind": "poll", "est": 0, "job": "j_demo0001", "chunk": 0}
+{"e": "end", "rid": "d1p2", "ts": 1797360272.266682, "ok": true, "tokens_in": 0, "tokens_out": 0, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d2a1", "ts": 1797361203.466682, "model": "gemini-3.5-flash-lite", "kind": "request", "est": 7524, "job": "j_demo0002", "chunk": 0}
+{"e": "end", "rid": "d2a1", "ts": 1797361222.466682, "ok": true, "tokens_in": 7406, "tokens_out": 615, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d3a1", "ts": 1797360681.466682, "model": "gemini-transcribe-1", "kind": "request", "est": 42310, "job": "j_demo0003", "chunk": 0}
+{"e": "end", "rid": "d3a1", "ts": 1797360715.466682, "ok": true, "tokens_in": 42250, "tokens_out": 1900, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d5a0", "ts": 1797361041.466682, "model": "gemini-3.8-flash", "kind": "request", "est": 232460, "job": "j_demo0005", "chunk": 0}
+{"e": "end", "rid": "d5a0", "ts": 1797361101.466682, "ok": true, "tokens_in": 232310, "tokens_out": 1820, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d5p0", "ts": 1797361061.466682, "model": "gemini-3.8-flash", "kind": "poll", "est": 0, "job": "j_demo0005", "chunk": 0}
+{"e": "end", "rid": "d5p0", "ts": 1797361062.0666819, "ok": true, "tokens_in": 0, "tokens_out": 0, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d5p1", "ts": 1797361086.466682, "model": "gemini-3.8-flash", "kind": "poll", "est": 0, "job": "j_demo0005", "chunk": 0}
+{"e": "end", "rid": "d5p1", "ts": 1797361087.0666819, "ok": true, "tokens_in": 0, "tokens_out": 0, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d5p2", "ts": 1797361096.466682, "model": "gemini-3.8-flash", "kind": "poll", "est": 0, "job": "j_demo0005", "chunk": 0}
+{"e": "end", "rid": "d5p2", "ts": 1797361097.0666819, "ok": true, "tokens_in": 0, "tokens_out": 0, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d5a1", "ts": 1797361619.466682, "model": "gemini-3.8-flash", "kind": "request", "est": 232460, "job": "j_demo0005", "chunk": 1}
+{"e": "end", "rid": "d5a1", "ts": 1797361659.466682, "ok": true, "tokens_in": 232390, "tokens_out": 1650, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "d5a2", "ts": 1797361653.466682, "model": "gemini-3.6-flash", "kind": "request", "est": 232460, "job": "j_demo0005", "chunk": 2}
+{"e": "send", "rid": "d5p9", "ts": 1797361666.466682, "model": "gemini-3.6-flash", "kind": "poll", "est": 0, "job": "j_demo0005", "chunk": 2}
+{"e": "end", "rid": "d5p9", "ts": 1797361666.966682, "ok": true, "tokens_in": 0, "tokens_out": 0, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "dd1", "ts": 1797358371.466682, "model": "gemini-3.8-flash", "kind": "request", "est": 12310, "job": "j_olddd1", "chunk": 0}
+{"e": "end", "rid": "dd1", "ts": 1797358380.466682, "ok": true, "tokens_in": 12250, "tokens_out": 700, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "dd2", "ts": 1797359271.466682, "model": "gemini-3.5-flash-lite", "kind": "request", "est": 3470, "job": "j_olddd2", "chunk": 0}
+{"e": "end", "rid": "dd2", "ts": 1797359280.466682, "ok": true, "tokens_in": 3410, "tokens_out": 300, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "dd3", "ts": 1797359871.466682, "model": "gemini-3.5-flash-lite", "kind": "request", "est": 5160, "job": "j_olddd3", "chunk": 0}
+{"e": "end", "rid": "dd3", "ts": 1797359880.466682, "ok": true, "tokens_in": 5100, "tokens_out": 420, "thought": 0, "tool": 0, "status": 200, "error": ""}
+{"e": "send", "rid": "dd4", "ts": 1797360771.466682, "model": "gemini-3.5-flash-lite", "kind": "request", "est": 2100, "job": "j_olddd4", "chunk": 0}
+{"e": "end", "rid": "dd4", "ts": 1797360780.466682, "ok": true, "tokens_in": 2040, "tokens_out": 190, "thought": 0, "tool": 0, "status": 200, "error": ""}

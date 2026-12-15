@@ -1,0 +1,21 @@
+{
+ "id": "v1_demo_0006",
+ "status": "completed",
+ "model": "gemini-3.8-flash",
+ "usage": {
+  "total_input_tokens": 232390,
+  "total_output_tokens": 1650,
+  "total_tokens": 234040
+ },
+ "steps": [
+  {
+   "type": "model_output",
+   "content": [
+    {
+     "type": "text",
+     "text": "## Synopsis\nExcerpt 2 of 3 (13:20–26:40). The keynote continues with battery and software: the page-based OS \"Still\", a three-week battery claim, and the API for third-party \"cards\".\n\n## Timeline\n- `[13:20]` Slide \"three weeks, one charge\". He holds up an e-ink panel to show it can hold an image with no power.\n- `[16:05]` Software demo: the home screen is a single page of \"cards\"; a note card opens as you turn the dial.\n- `[19:40]` Developer slide: a Python card SDK, three lines of code on screen.\n- `[23:00]` A short video of early testers using the device in a kitchen and on a train.\n- `[25:30]` He reads heat-map usage stats from the beta.\n\n## Details\n- On-screen text: \"Still OS\", \"three weeks, one charge\", the snippet `from halo import Card`.\n- Audio: ambient bed returns; the click of the dial at `[16:30]`.\n\n## Uncertain\n- The exact SDK version string is blurred."
+    }
+   ]
+  }
+ ]
+}
