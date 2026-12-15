@@ -20,7 +20,13 @@
       return u;
     } catch (e) { return new URL(API + "/"); }
   };
-  const embed = (u) => { const next = new URL(u); next.searchParams.set("embed", "1"); return next.href; };
+  const embed = (u) => {
+    const next = new URL(u);
+    next.searchParams.set("embed", "1");
+    const theme = document.documentElement.dataset.theme;   // match the panel to FreeHand's chosen theme
+    if (theme === "light" || theme === "dark") next.searchParams.set("theme", theme);
+    return next.href;
+  };
 
   async function render(body) {
     const frame = el("iframe", "dev-preview senses-frame");

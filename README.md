@@ -6,6 +6,10 @@ requests across free pools, and a local panel shows every job.
 
 ![The Senses panel embedded in FreeHand's drawer](docs/senses-panel.png)
 
+| The panel in light | The panel in dark |
+|---|---|
+| ![Senses home, light theme](docs/senses-home.png) | ![Senses home, dark theme](docs/senses-home-dark.png) |
+
 ## What it wires into FreeHand
 
 | Piece | Wired to |
@@ -13,7 +17,7 @@ requests across free pools, and a local panel shows every job.
 | `senses` CLI | `~/.freehand/bin/senses` shim from the manifest's `bin` |
 | Local service | `freehand addons up senses` starts `senses up` on `127.0.0.1:8765` |
 | Capability row | `senses` appears in every new session's `<capabilities>` block with its intents |
-| Panel | `web/panel.js` adds the Senses button in the header and the **Senses** drawer tab (an iframe onto the service) |
+| Panel | `web/panel.js` adds the Senses button in the header and the **Senses** drawer tab; the iframe opens the service with `?embed=1` and follows FreeHand's light/dark theme (`?theme=light|dark`) |
 | CSP / frame origins | `http://127.0.0.1:8765` declared in `addon.json` |
 
 State (API key, quota ledger, jobs, results, upload cache) lives in `~/.freehand/senses/`, not in this repo.
@@ -46,7 +50,7 @@ senses jobs | job ID | retry ID | cancel ID | delete ID
 
 `--tier scan` (default) uses the fast Lite pools; `--tier deep` uses Hydrogen / 3.8 Flash / 3.6 Flash. `--json` on
 `run`, `watch`, `listen`, `ask`, `transcribe` and `job` returns one JSON object for the agent to read. The full
-planner and quota details are in the module's [README](README.md) and in the service's own web panel.
+planner and quota details are in [docs/module.md](docs/module.md) and in the service's own web panel.
 
 ## Notes
 
