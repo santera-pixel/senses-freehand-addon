@@ -54,12 +54,31 @@
       el("p", "senses-offline-hint", tr("It answers on 127.0.0.1:8765. Every perception the agent runs with the senses CLI appears here too.",
         "它监听 127.0.0.1:8765。")));
     const actions = el("div", "senses-actions");
-    const retry = el("button", "btn ink", tr("Try again", "重试"));
+    const start = el("button", "btn ink", tr("Start Senses", "启动 Senses"));
+    start.type = "button";
+    const retry = el("button", "btn", tr("Try again", "重试"));
     retry.type = "button";
     const open = el("button", "btn", tr("Open in your browser", "在浏览器中打开"));
     open.type = "button";
     open.addEventListener("click", () => window.open(embed(base()), "_blank", "noopener,noreferrer"));
-    actions.append(retry, open);
+    start.addEventListener("click", async () => {
+      start.disabled = true;
+      const label = start.textContent;
+      start.textContent = tr("Starting…", "正在启动…");
+      try {
+        const headers = { ...(window.freehandAuthHeaders ? window.freehandAuthHeaders() : {}), "Content-Type": "application/json" };
+        const response = await fetch("/api/addons/senses/start", { method: "POST", headers, body: "{}" });
+        if (!response.ok) throw new Error(String(response.status));
+        for (let i = 0; i < 12; i += 1) {
+          await new Promise((done) => setTimeout(done, 400));
+          await load();
+          if (!actions.isConnected) return;          // the frame replaced the offline card
+        }
+      } catch (e) { /* the note stays; Try again can be pressed */ }
+      start.disabled = false;
+      start.textContent = label;
+    });
+    actions.append(start, retry, open);
     async function load() {
       let up = false;
       try {

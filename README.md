@@ -34,7 +34,9 @@ senses up                         # or: freehand addons up senses
 freehand addons doctor senses
 ```
 
-Open the **Senses** tab in the side panel (or http://127.0.0.1:8765/).
+Open the **Senses** tab in the side panel (or http://127.0.0.1:8765/). When the service is not running, the tab's
+offline card has a **Start Senses** button; `freehand addons up senses` does the same from a terminal. To have it
+start at logon, run `powershell -ExecutionPolicy Bypass -File install-autostart.ps1` once from this folder.
 
 ## Use
 
