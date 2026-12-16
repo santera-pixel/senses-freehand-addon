@@ -36,11 +36,19 @@ py senses.py demo                           seed state-demo/ and serve a read-on
 `--json` on `run`/`watch`/`listen`/`ask`/`transcribe`/`job`/`plan` returns
 `{id, status, intent, model, elapsed_s, usage, error, result, units[]}` for the agent to consume.
 
+**Links and GIFs:** the `file` argument may be a local path or an `http(s)://` link to a media file.
+A link downloads once into `state/inbox/` (named `<name>-<hash>.<ext>` plus a `.json` sidecar) and is
+then handled like any local file; later calls reuse the cached copy (`SENSES_URL_CACHE=0` bypasses it,
+`SENSES_URL_MAX_MB` defaults to 500). The extension comes from Content-Type, then the URL path, then the
+first bytes. Animated GIFs are accepted as **video**: they are re-encoded to MP4 before upload so the
+model sees the motion; a single-frame GIF goes as an image. A web page link is refused with a pointer to
+resolve it to a direct media link first (`dons links <url>`).
+
 ## Intents (the prompt recipes)
 
 | intent | media | asks for |
 |---|---|---|
-| `watch` | video | Synopsis · `[MM:SS]` timeline of what is SEEN and HEARD · key moments · details · uncertain |
+| `watch` | video (including animated GIF) | Synopsis · `[MM:SS]` timeline of what is SEEN and HEARD · key moments · details · uncertain |
 | `listen` | audio, or the audio track of a video | one-line summary · instruments/voices, genre, mood, structure · texture · timeline · uncertain |
 | `ask` | video, audio, image | an answer grounded in the media with `[MM:SS]` evidence, or a plain "not in the media" |
 | `transcribe` | audio, or the audio track of a video | routed to `gemini-transcribe-1` (no prompt, audio only) |
@@ -151,12 +159,13 @@ senses/
     planner.py         token estimates, chunk plans, candidate simulation, routing/ETA
     prompts.py         intents and their system/prompt recipes
     media.py           ffprobe, hashing, mp3/mp4 preparation, chunk cuts, poster, waveform
+    ingest.py          URL media intake into the inbox cache (Content-Type / URL / magic bytes)
     gemini.py          REST client: resumable upload, interactions create/get
     engine.py          job store, scheduler thread, workers, retries, finalisation
   web/                 index.html · styles.css · app.js  (vanilla, no build step)
   state/               config.json · usage.jsonl · jobs.json · files.json · results/ · thumbs/ · inbox/
   state-demo/          read-only showcase state (seeded by demo.py)
-  tests/               test_core.py (20) · test_server.py (3) · mock_gemini.py
+  tests/               test_core.py (27) · test_server.py (3) · mock_gemini.py
 ```
 
 Run the offline tests: `py tests/test_core.py` and `py tests/test_server.py` (they use an in-process mock

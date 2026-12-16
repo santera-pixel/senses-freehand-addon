@@ -50,6 +50,11 @@ senses transcribe interview.m4a     speech to text
 senses jobs | job ID | retry ID | cancel ID | delete ID
 ```
 
+`file` is a local path or an `http(s)://` link to a media file: links download once into the inbox cache
+(`~/.freehand/senses/inbox`) and are then treated like local files. Animated GIFs are accepted and sent as
+motion (re-encoded to MP4); a link to a web page is refused — resolve it to a direct media link first
+(`dons links <url>`).
+
 `--tier scan` (default) uses the fast Lite pools; `--tier deep` uses Hydrogen / 3.8 Flash / 3.6 Flash. `--json` on
 `run`, `watch`, `listen`, `ask`, `transcribe` and `job` returns one JSON object for the agent to read. The full
 planner and quota details are in [docs/module.md](docs/module.md) and in the service's own web panel.

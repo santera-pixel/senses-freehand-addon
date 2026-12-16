@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core import models, store as store_mod  # noqa: E402
+from core import ingest, models, store as store_mod  # noqa: E402
 
 TERMINAL = ("done", "partial", "failed", "cancelled")
 
@@ -157,7 +157,9 @@ def print_plan(s: dict) -> None:
 
 
 def plan_payload(args) -> dict:
-    return {"media_path": str(Path(args.file).expanduser().resolve()),
+    source = str(getattr(args, "file", "") or "").strip().strip('"')
+    media_path = ingest.fetch_url(source) if ingest.is_url(source) else str(Path(source).expanduser().resolve())
+    return {"media_path": media_path,
             "intent": getattr(args, "intent", None) or None,
             "question": getattr(args, "question", None) or "",
             "model": getattr(args, "model", None) or "auto",

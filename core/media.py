@@ -11,6 +11,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from . import ingest
+
 VIDEO_EXT = {".mp4": "video/mp4", ".m4v": "video/mp4", ".mov": "video/mov", ".mpg": "video/mpg",
              ".mpeg": "video/mpeg", ".avi": "video/avi", ".webm": "video/webm", ".wmv": "video/wmv",
              ".flv": "video/x-flv", ".3gp": "video/3gpp"}
@@ -19,7 +21,7 @@ AUDIO_EXT = {".mp3": "audio/mp3", ".wav": "audio/wav", ".m4a": "audio/m4a", ".aa
              ".aif": "audio/aiff"}
 IMAGE_EXT = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
 # containers the API does not take directly; normalised to mp4 before upload
-NORMALIZE_VIDEO = {".mkv", ".ts", ".m2ts"}
+NORMALIZE_VIDEO = {".mkv", ".ts", ".m2ts", ".gif"}
 
 _tools = None
 _probe_cache: dict = {}
@@ -85,6 +87,7 @@ def probe(path) -> dict:
     out = {"duration": duration, "size": st.st_size, "width": int(video.get("width") or 0) if video else 0,
            "height": int(video.get("height") or 0) if video else 0, "fps": round(fps, 2),
            "has_video": bool(video), "has_audio": bool(audio),
+           "frames": int(video.get("nb_frames") or 0) if video else 0,
            "vcodec": (video or {}).get("codec_name") or "", "acodec": (audio or {}).get("codec_name") or ""}
     _probe_cache[key] = out
     return dict(out)
@@ -105,12 +108,24 @@ def sha256(path) -> str:
 
 
 def media_record(path) -> dict:
-    """Everything Senses knows about a media file, from its extension and ffprobe."""
+    """Everything Senses knows about a media file or URL, from its extension and ffprobe.
+
+    An http(s) URL is downloaded once into the inbox cache and then treated as a local file.
+    A GIF is motion when it has more than one frame (kind video, re-encoded to mp4 in
+    prepare_unit); a single-frame GIF is sent as an image.
+    """
+    source = str(path or "").strip().strip('"')
+    if ingest.is_url(source):
+        path = ingest.fetch_url(source)
     path = Path(path).expanduser()
     if not path.exists() or not path.is_file():
         raise ValueError(f"File not found: {path}")
     ext = path.suffix.lower()
-    if ext in VIDEO_EXT:
+    if ext == ".gif":
+        p = probe(path)
+        moving = (p["frames"] > 1) if p.get("frames") else (p["duration"] > 0.05)
+        kind, mime = ("video", "image/gif") if (moving and p["has_video"]) else ("image", "image/gif")
+    elif ext in VIDEO_EXT:
         kind, mime = "video", VIDEO_EXT[ext]
     elif ext in AUDIO_EXT:
         kind, mime = "audio", AUDIO_EXT[ext]
@@ -120,7 +135,8 @@ def media_record(path) -> dict:
         kind, mime = "video", "video/mp4"
     else:
         raise ValueError(f"Unsupported media type '{ext or path.name}'. "
-                         f"Video: mp4, mov, webm, avi, mpg, wmv, flv, 3gp. Audio: mp3, wav, m4a, aac, ogg, flac, opus.")
+                         f"Video: mp4, mov, webm, avi, mpg, wmv, flv, 3gp, gif. "
+                         f"Audio: mp3, wav, m4a, aac, ogg, flac, opus.")
     info = {"path": str(path.resolve()), "name": path.name, "ext": ext, "kind": kind, "mime": mime,
             "size": path.stat().st_size, "duration": 0.0, "width": 0, "height": 0, "fps": 0.0,
             "has_audio": kind == "audio", "has_video": kind == "video", "hash": ""}

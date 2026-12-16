@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 import tempfile
+import threading
 import time
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -279,6 +282,116 @@ class EngineMockTests(unittest.TestCase):
         done = self.wait(job["id"])
         self.assertEqual(done["status"], "failed")
         self.assertIn("API key", done["error"])
+
+
+class UrlIngestTests(unittest.TestCase):
+    """URL intake: one cached download into inbox, kind from type/URL/bytes, GIF as motion."""
+
+    @classmethod
+    def setUpClass(cls):
+        import subprocess
+        ff, _ = media.tools()
+        if not ff:
+            raise unittest.SkipTest("ffmpeg not available")
+        cls.tmp = Path(tempfile.mkdtemp(prefix="senses-url-test-"))
+        cls.anim = cls.tmp / "anim.gif"
+        cls.still = cls.tmp / "still.gif"
+        subprocess.run([ff, "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi",
+                        "-i", "testsrc=size=160x120:rate=10:duration=1", str(cls.anim)], check=True)
+        subprocess.run([ff, "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi",
+                        "-i", "testsrc=size=160x120:rate=1:duration=0.04", "-frames:v", "1", str(cls.still)], check=True)
+        cls.hits = {}
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):
+                pass
+
+            def do_GET(self):
+                cls.hits[self.path] = cls.hits.get(self.path, 0) + 1
+                routes = {"/anim.gif": (cls.anim, "image/gif"), "/still.gif": (cls.still, "image/gif"),
+                          "/octet": (cls.anim, "application/octet-stream"), "/page": (None, "text/html"),
+                          "/empty": (None, "video/mp4")}
+                if self.path not in routes:
+                    self.send_response(404)
+                    self.end_headers()
+                    return
+                path, ctype = routes[self.path]
+                body = b"<html><body>hi</body></html>" if self.path == "/page" else (b"" if path is None else Path(path).read_bytes())
+                self.send_response(200)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        cls.base = f"http://127.0.0.1:{cls.server.server_address[1]}"
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls._old_state = os.environ.get("SENSES_STATE")
+        os.environ["SENSES_STATE"] = str(cls.tmp / "state")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        if cls._old_state is None:
+            os.environ.pop("SENSES_STATE", None)
+        else:
+            os.environ["SENSES_STATE"] = cls._old_state
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_animated_gif_url_is_cached_and_treated_as_motion(self):
+        url = self.base + "/anim.gif"
+        rec = media.media_record(url)
+        self.assertEqual((rec["kind"], rec["ext"], rec["mime"]), ("video", ".gif", "image/gif"))
+        self.assertGreater(rec["duration"], 0.5)
+        self.assertEqual((rec["width"], rec["height"]), (160, 120))
+        self.assertTrue(Path(rec["path"]).exists())
+        self.assertIn("state", str(rec["path"]))
+        again = media.media_record(url)
+        self.assertEqual(again["hash"], rec["hash"])
+        self.assertEqual(self.hits["/anim.gif"], 1)              # cache hit: one download in total
+
+    def test_gif_is_converted_to_mp4_for_upload(self):
+        rec = media.media_record(self.base + "/anim.gif")
+        store = st.Store(self.tmp / "store")
+        path, mime = media.prepare_unit(store, rec, "video", 0, 0, rec["duration"], True)
+        self.assertEqual(mime, "video/mp4")
+        self.assertTrue(path.endswith(".mp4"))
+        self.assertGreater(Path(path).stat().st_size, 0)
+        self.assertGreater(media.probe(path)["duration"], 0.5)
+
+    def test_still_gif_is_sent_as_an_image(self):
+        rec = media.media_record(self.base + "/still.gif")
+        self.assertEqual((rec["kind"], rec["mime"]), ("image", "image/gif"))
+
+    def test_extension_falls_back_to_first_bytes(self):
+        rec = media.media_record(self.base + "/octet")
+        self.assertEqual((rec["ext"], rec["kind"]), (".gif", "video"))
+
+    def test_html_page_is_refused_with_a_hint(self):
+        with self.assertRaises(ValueError) as ctx:
+            media.media_record(self.base + "/page")
+        self.assertIn("web page", str(ctx.exception))
+        self.assertIn("dons links", str(ctx.exception))
+
+    def test_http_error_and_empty_body_are_clear(self):
+        with self.assertRaises(ValueError) as ctx:
+            media.media_record(self.base + "/missing")
+        self.assertIn("404", str(ctx.exception))
+        with self.assertRaises(ValueError) as ctx:
+            media.media_record(self.base + "/empty")
+        self.assertIn("empty", str(ctx.exception).lower())
+
+    def test_plan_payload_resolves_a_url_to_its_cached_file(self):
+        import senses
+
+        class Args:
+            file = self.base + "/anim.gif"
+
+        payload = senses.plan_payload(Args())
+        self.assertTrue(Path(payload["media_path"]).exists())
+        self.assertNotIn("http", payload["media_path"])
 
 
 if __name__ == "__main__":
