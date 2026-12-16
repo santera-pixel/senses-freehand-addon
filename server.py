@@ -46,8 +46,9 @@ class Hub:
     def public_config(self):
         cfg = self.store.config()
         key = cfg.get("api_key") or ""
-        hint = ("••••" + key[-4:]) if len(key) >= 8 else ("set" if key else "")
-        return {"has_key": bool(key), "key_hint": hint, "count_polls": bool(cfg.get("count_polls", True)),
+        demo = bool(cfg.get("demo"))
+        hint = ("••••" + key[-4:]) if len(key) >= 8 else ("demo" if demo else ("set" if key else ""))
+        return {"has_key": bool(key) or demo, "key_hint": hint, "count_polls": bool(cfg.get("count_polls", True)),
                 "default_tier": cfg.get("default_tier"), "default_mode": cfg.get("default_mode"),
                 "default_resolution": cfg.get("default_resolution"), "limits": cfg.get("limits") or {},
                 "demo": bool(cfg.get("demo"))}
@@ -75,7 +76,8 @@ class Hub:
         cfg = self.store.config()
         return {"ok": True, "running": sum(1 for j in jobs if j["status"] == "running"),
                 "waiting": sum(1 for j in jobs if j["status"] == "waiting"),
-                "has_key": bool(cfg.get("api_key")), "api_ok": bool(self.engine.api_state.get("ok", True)),
+                "has_key": bool(cfg.get("api_key")) or bool(cfg.get("demo")),
+                "api_ok": bool(self.engine.api_state.get("ok", True)),
                 "demo": bool(cfg.get("demo")), "now": time.time()}
 
 

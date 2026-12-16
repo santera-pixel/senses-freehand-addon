@@ -165,7 +165,7 @@ def seed():
     for sub in ("results", "thumbs", "work", "inbox"):
         (STATE / sub).mkdir(parents=True, exist_ok=True)
     (STATE / "config.json").write_text(json.dumps({
-        "api_key": "AIzaSyDEMO00000000000000000000000004f2a", "demo": True, "port": 8766,
+        "demo": True, "port": 8766,
         "count_polls": True}, indent=1), encoding="utf-8")
     _gradient("a", "0x16283c", "0x39a0c8", STATE / "thumbs" / "7c1a9be4f0d24e11.jpg")
     _gradient("b", "0x2a1f3d", "0xc39bff", STATE / "thumbs" / "c5e2a81f4d7b9036.jpg")
