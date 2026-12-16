@@ -78,7 +78,8 @@ def start_server(port=None) -> bool:
     log = open(d / "server.log", "ab")
     kwargs = {"stdout": log, "stderr": log, "stdin": subprocess.DEVNULL}
     if os.name == "nt":
-        kwargs["creationflags"] = 0x00000008 | 0x00000200  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
+        # CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP: hidden even when the parent has no console (wscript at logon)
+        kwargs["creationflags"] = 0x08000000 | 0x00000200
     else:
         kwargs["start_new_session"] = True
     subprocess.Popen([sys.executable, str(ROOT / "server.py"), "--state", str(d), "--port", str(p)], **kwargs)
