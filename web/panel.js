@@ -50,9 +50,9 @@
       el("p", "", tr("The Senses panel is a local service on this machine: the Gemini free-tier perception layer — the quota deck, the composer, and every perception with what was asked and what the model described.",
         "Senses 面板是本机的本地服务（Gemini 免费额度感知层）。")),
       el("p", "", tr("Start it in a terminal, then press Try again:", "请在终端启动后点击重试：")),
-      el("pre", "senses-cmd", "senses up   ·   freehand addons up senses"),
-      el("p", "senses-offline-hint", tr("It answers on 127.0.0.1:8765. Every perception the agent runs with the senses CLI appears here too.",
-        "它监听 127.0.0.1:8765。")));
+      el("pre", "senses-cmd", "senses up   ·   freehand addons up senses"));
+    const hint = el("p", "senses-offline-hint", tr("It answers on 127.0.0.1:8765. Every perception the agent runs with the senses CLI appears here too."));
+    note.append(hint);
     const actions = el("div", "senses-actions");
     const start = el("button", "btn ink", tr("Start Senses", "启动 Senses"));
     start.type = "button";
@@ -65,9 +65,15 @@
       start.disabled = true;
       const label = start.textContent;
       start.textContent = tr("Starting…", "正在启动…");
+      hint.textContent = "";
       try {
         const headers = { ...(window.freehandAuthHeaders ? window.freehandAuthHeaders() : {}), "Content-Type": "application/json" };
         const response = await fetch("/api/addons/senses/start", { method: "POST", headers, body: "{}" });
+        if (response.status === 404) {
+          hint.textContent = tr("Restart FreeHand once to load this Start button, or run `senses up`.");
+          throw new Error("no start route");
+        }
+        if (!response.ok) hint.textContent = tr("Could not start Senses (HTTP " + response.status + "). Run `senses up` in a terminal.");
         if (!response.ok) throw new Error(String(response.status));
         for (let i = 0; i < 12; i += 1) {
           await new Promise((done) => setTimeout(done, 400));

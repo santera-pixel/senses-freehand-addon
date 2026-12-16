@@ -26,3 +26,7 @@
 .senses-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 
 .senses-offline .senses-actions button { font: inherit; }
+
+/* The offline card and its actions stack themselves; the shared preview stage otherwise lays children in one row. */
+.preview-stage.senses-stage { flex-direction: column; }
+.senses-start-hint:empty { display: none; }
