@@ -65,3 +65,7 @@ planner and quota details are in [docs/module.md](docs/module.md) and in the ser
 - The add-on carries a small stdlib HTTP client (`core/httpclient.py`), so it needs no third-party Python package.
 - Remove with `freehand addons remove senses`. State in `~/.freehand/senses/` is kept; delete it yourself if wanted.
 - MIT licensed.
+
+## Quality bar
+
+When watching visual media (`watch`, `ask`) the prompt also carries an **anime-style pixel-art quality bar**: the model is told to judge the work against showcase-grade anime pixel-art illustrations (anatomy, silhouette, line quality, shading, detail density, palette cohesion, template/stock look) and to end with `Quality verdict: N/10 vs professional anime pixel art - biggest defects: ...` instead of only listing what is present.

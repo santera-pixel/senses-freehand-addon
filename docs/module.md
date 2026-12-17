@@ -48,7 +48,7 @@ resolve it to a direct media link first (`dons links <url>`).
 
 | intent | media | asks for |
 |---|---|---|
-| `watch` | video (including animated GIF) | Synopsis · `[MM:SS]` timeline of what is SEEN and HEARD · key moments · details · uncertain |
+| `watch` | video (including animated GIF) | Synopsis (+ anime-pixel-art quality bar: N/10 verdict + concrete defects) · `[MM:SS]` timeline of what is SEEN and HEARD · key moments · details · uncertain |
 | `listen` | audio, or the audio track of a video | one-line summary · instruments/voices, genre, mood, structure · texture · timeline · uncertain |
 | `ask` | video, audio, image | an answer grounded in the media with `[MM:SS]` evidence, or a plain "not in the media" |
 | `transcribe` | audio, or the audio track of a video | routed to `gemini-transcribe-1` (no prompt, audio only) |

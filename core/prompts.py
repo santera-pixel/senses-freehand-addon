@@ -62,9 +62,28 @@ What this recording is (speech, music, soundscape, mix) and its dominant charact
 ## Uncertain
 Anything unclear or guessed; say if a detail is not audible."""
 
+QUALITY_BAR = """
+
+## Quality bar - anime-style pixel art
+Judge the work honestly against famous anime-style pixel-art illustrations (showcase-grade, e.g. the polished pieces shared by professional pixel artists and the aseprite-ai-artist / pixelcore showcases). A faithful report of presence is not enough: state whether this reads as a crafted anime illustration or as a flat collage of preset shapes, with concrete evidence.
+- Anatomy & proportions: head, eyes, hands, torso, pose - believable or cartoonish/stiff?
+- Silhouette & readability at 1x.
+- Line quality: outline weight consistency, jaggies, doubles, stray pixels.
+- Shading & light: value steps, hue shift, dithered transitions, consistent light direction.
+- Detail density: hair strands, cloth folds, ornament, texture - vs the detail budget of the size.
+- Palette cohesion and colour count.
+- Template / stock look: reused boilerplate parts (same eyes, same bangs, copy-pasted shapes).
+End with: "Quality verdict: N/10 vs professional anime pixel art - biggest defects: A, B, C." Be specific and unsparing; do not be polite or vague.
+"""
+
+QUALITY_BAR_ASK = (" When the media is visual art (especially pixel art), also judge it against the quality bar of famous "
+                   "anime-style pixel-art illustrations: anatomy/proportions, silhouette, line quality, shading, detail "
+                   "density, palette cohesion, and any template/stock look (reused boilerplate shapes). Name concrete "
+                   "defects and give a rating N/10 vs professional anime pixel art.")
+
 ASK_SYSTEM = ("You are the eyes and ears for an AI agent that cannot see or hear. Answer using only what is "
               "actually in the attached media. Cite evidence as `[MM:SS]` timestamps. If the media does not show "
-              "or say something, say so plainly, do not guess.")
+              "or say something, say so plainly, do not guess." + QUALITY_BAR_ASK)
 
 
 def fmt_ts(seconds: float) -> str:

@@ -1,12 +1,12 @@
 {
   "id": "senses",
   "name": "senses",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "kind": "CLI",
   "description": "Watch video and hear audio through the Gemini free-tier models: timestamped descriptions, audio and music analysis, questions with timestamps, and speech transcription.",
   "when": "Any task that needs to know what is in a video or audio file (what is seen, said, heard, shown on screen, or spoken). Not for numeric signal analysis.",
   "call": "senses watch FILE|URL | senses listen FILE|URL | senses transcribe FILE|URL | senses ask FILE|URL \"question\" | senses status",
-  "notes": "Intents: watch (timestamped account of what is seen and heard), listen (instruments, mood, structure), ask (answers cite [MM:SS]), transcribe (speech to text). FILE is a local path or an http(s) link to a media file: links download once into the inbox cache. Animated GIFs are accepted and sent as motion (re-encoded to MP4); a web page link is refused, resolve it first with `dons links <url>`. `senses run FILE --intent watch --json` waits and prints one JSON object. Default tier `scan` uses the fast Lite pools; `--tier deep` uses Hydrogen / 3.8 Flash / 3.6 Flash. `senses status` shows what is left of every pool today. `senses up` starts the local panel service. The Gemini API key lives in the add-on state folder (see `senses key set`); never print it.",
+  "notes": "Intents: watch (timestamped account of what is seen and heard), listen (instruments, mood, structure), ask (answers cite [MM:SS]), transcribe (speech to text). FILE is a local path or an http(s) link to a media file: links download once into the inbox cache. Animated GIFs are accepted and sent as motion (re-encoded to MP4); a web page link is refused, resolve it first with `dons links <url>`. `senses run FILE --intent watch --json` waits and prints one JSON object. Default tier `scan` uses the fast Lite pools; `--tier deep` uses Hydrogen / 3.8 Flash / 3.6 Flash. `senses status` shows what is left of every pool today. `senses up` starts the local panel service. The Gemini API key lives in the add-on state folder (see `senses key set`); never print it. watch/ask prompts carry an anime-style pixel-art quality bar: the model judges the work against showcase-grade anime pixel illustrations and ends with a N/10 verdict and concrete defects.",
   "requires": {
     "commands": [
       "ffmpeg",
